@@ -5,7 +5,7 @@ description: Configure which models pstack uses per role and at what reasoning b
 
 # Setup pstack
 
-Write the host's pstack model preference file: `~/.cursor/rules/pstack-models.mdc` in Cursor, `~/.claude/rules/pstack-models.md` in Claude Code, and `~/.agents/pstack-models.json` in T3. Prefer the file the current host reads; write every matching host file that already exists, and always write the T3 JSON when running under T3.
+Write `~/.agents/pstack-models.json` as the preference file for this installation (T3 / `.agents` skills). In Claude Code, also write `~/.claude/rules/pstack-models.md` when that host is in use.
 
 ## Steps
 
@@ -51,31 +51,35 @@ Every real slug written must be in the detected set and at `xhigh` or below. `in
 
 ### 5. Write the preference file
 
-In Cursor, write `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role. Overwrite the whole file so re-runs stay idempotent. Shape:
+Write `~/.agents/pstack-models.json` with a `budget` field, optional `defaults` version, and a `roles` object. Overwrite the whole file so re-runs stay idempotent. Each concrete entry has `providerInstanceId`, `model`, and optional `options` from `orchestrator_capabilities`. Prefer `claudeAgent` with `claude-opus-5-5` or `claude-haiku-5-5` and an `effort` option. Panel roles are arrays. `auto` / `inherit-parent` stay strings. Shape:
 
+```json
+{
+  "defaults": 3,
+  "budget": "large",
+  "roles": {
+    "feature, refactoring": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
+    "bug-fix": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
+    "perf-issue": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
+    "hillclimb": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
+    "judgment and prose": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
+    "arena runners": [
+      { "providerInstanceId": "claudeAgent", "model": "claude-haiku-5-5", "options": { "effort": "high" } },
+      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } }
+    ],
+    "arena cross-judge pool": [
+      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } }
+    ],
+    "swarm workers": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } },
+    "interrogate reviewers": [
+      { "providerInstanceId": "claudeAgent", "model": "claude-haiku-5-5", "options": { "effort": "high" } },
+      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } }
+    ]
+  }
+}
 ```
----
-description: pstack per-role model choices (overrides skill defaults)
-alwaysApply: true
----
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
-# defaults: 3
-# budget: large (xhigh)
-feature, refactoring: claude-opus-5-5-xhigh-fast
-bug-fix: claude-opus-5-5-xhigh-fast
-perf-issue: claude-opus-5-5-xhigh-fast
-hillclimb: claude-opus-5-5-xhigh-fast
-judgment and prose: claude-opus-5-5-xhigh-fast
-arena runners: claude-haiku-5-5-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
-arena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-neon-xhigh
-swarm workers: claude-opus-5-5-high-fast
-interrogate reviewers: claude-haiku-5-5-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
-```
 
-In Claude Code, write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role using Claude Code names such as `opus xhigh` and `haiku high`. Map Cursor slugs with the Claude Code harness table: `claude-opus-5-5-*-fast` → `opus <effort>`, `claude-haiku-5-5-*` → `haiku <effort>`, and non-Claude seats → `inherit-parent` unless the session can run them.
-
-In T3, write `~/.agents/pstack-models.json` with a `budget` field and a `roles` object. Each concrete entry has `providerInstanceId`, `model`, and optional `options` from `orchestrator_capabilities`. Prefer `claudeAgent` with `claude-opus-5-5` or `claude-haiku-5-5` and an `effort` option. Panel roles are arrays. `auto` / `inherit-parent` stay strings.
+In Claude Code, also write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role using Claude Code names such as `opus xhigh` and `haiku high`. Map catalog models with the Claude Code harness table: `claude-opus-5-5` → `opus <effort>`, `claude-haiku-5-5` → `haiku <effort>`, and non-Claude seats → `inherit-parent` unless the session can run them.
 
 ### 6. Confirm
 

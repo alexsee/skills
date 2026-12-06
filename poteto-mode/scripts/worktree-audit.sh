@@ -69,9 +69,14 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
+# Transcripts dir: host-provided agent-transcripts for this workspace when present.
 slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
-transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
+transcripts=""
+if [ -n "${AGENT_TRANSCRIPTS_DIR:-}" ]; then
+  transcripts="$AGENT_TRANSCRIPTS_DIR"
+elif [ -d "$HOME/.agents/projects/$slug/agent-transcripts" ]; then
+  transcripts="$HOME/.agents/projects/$slug/agent-transcripts"
+fi
 now=$(date +%s)
 
 echo "# base: $base"

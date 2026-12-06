@@ -24,7 +24,7 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- In T3, check `~/.agents/pstack-models.json`; in Cursor, check `~/.cursor/rules/pstack-models.mdc`. Missing configuration means inherited execution in T3 and skill defaults in Cursor. See [model-routing](../poteto-mode/references/model-routing.md).
+- In T3, check `~/.agents/pstack-models.json`; in Cursor, check `~/.cursor/rules/pstack-models.mdc`; in Claude Code, check `~/.claude/rules/pstack-models.md`. Missing configuration means inherited execution in T3 and skill defaults elsewhere. See [model-routing](../poteto-mode/references/model-routing.md).
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
@@ -40,7 +40,7 @@ Installing changes nothing until the user invokes a skill. Automatic discovery f
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Use the host's available model settings to choose a smaller reasoning budget or a cheaper available model. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 
-This installation is the local skills repository at `~/.agents/skills`, used through T3 Code and Codex. Invoke the installed skills directly; no Cursor marketplace, Custom Mode, or `poteto-agent` type is required. Runtime integration is in [runtime.md](../poteto-mode/references/runtime.md).
+This installation is the local skills repository at `~/.agents/skills`, used through T3 Code and Claude Code. Invoke the installed skills directly; no Cursor marketplace, Custom Mode, or `poteto-agent` type is required. Runtime integration is in [runtime.md](../poteto-mode/references/runtime.md).
 
 ## Start a task with `/poteto-mode`
 

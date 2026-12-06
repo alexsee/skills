@@ -8,7 +8,7 @@ In T3, call `orchestrator_capabilities` to discover provider instances, model ID
 
 A concrete entry has `providerInstanceId`, `model`, and optional `options`, using IDs and values from the catalog. Reasoning is a model option, not a suffix to invent. Validate every entry before launching. Use the standard service tier for every model call, including configured roles and inherited execution; do not carry over a service-tier override from saved preferences. If a configured entry is unavailable, report it and stop that dependent launch; do not silently switch providers or models. Missing roles still inherit execution. Prefer a different available provider or model family for an independent cross-judge when configured; never claim model diversity when all seats inherit the same model.
 
-In Cursor, read `~/.cursor/rules/pstack-models.mdc` and use its role lines and confirmed `Task` model slugs. In other hosts, use the native delegation catalog and inherited execution when no configuration is available. A preference file is read by this workflow; it is not an automatically applied host rule.
+In Cursor, read `~/.cursor/rules/pstack-models.mdc` and use its role lines and confirmed `Task` model slugs. In Claude Code, read `~/.claude/rules/pstack-models.md` and map role values with the Claude Code harness table (`opus` / `haiku` plus effort). In other hosts, use the native delegation catalog and inherited execution when no configuration is available. A preference file is read by this workflow; it is not an automatically applied host rule.
 
 ## Launch child work
 

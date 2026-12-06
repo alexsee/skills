@@ -1,7 +1,5 @@
 ### Investigation
 
-Apply [host runtime integration](../references/runtime.md) before delegating, scheduling, controlling an app, or managing PRs.
-
 **You own the answer. Plan, route, write.**
 
 Investigation requests are read-only. They produce a cited explanation or a recommendation, not a code change.

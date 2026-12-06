@@ -20,11 +20,11 @@ The remaining triggers live only here:
 - Starting any agent through the host delegation tools → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Keep the rest of the kickoff to the goal and task, with standalone scope and file pointers. Host instructions and the user's authorization govern every child.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
-- Prose, your reply included → **unslop**. Agent-facing skills → the installed **skill-creator** skill. Docs, PR descriptions, commit messages → **technical-writing**.
+- Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → inspect the diff for unnecessary code and prose, using `deslop` when installed. Before review → **no-comments**.
 - Shipping UI / IDE / CLI → the matching host control tools per [references/runtime.md](references/runtime.md). Reproduce a bug on the same surface before fixing it.
 - A number you measured → **benchmark-checklist**.
-- PR status → the **Babysit** playbook with app-owned T3 monitoring. Landing a green stack → the **Shipping** playbook.
+- PR status → the **Babysit** playbook with app-owned T3 monitoring when available. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
@@ -85,10 +85,19 @@ For irreversible writes such as shared-branch force-pushes, deploys, and data de
 
 Read [references/runtime.md](references/runtime.md) before delegating, scheduling, controlling an app, or managing PRs. It defines T3 task lifecycle, model discovery, hourly audits, PR registration, and app-owned monitoring.
 
-Use configured models per role through [model-routing.md](references/model-routing.md). In T3, missing roles inherit execution. Report an unavailable configured model instead of silently switching providers or models. Code playbooks use `feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`; the hardest work uses `hardest tasks`, and prose uses `judgment and prose`. Give delegates standalone scope and file pointers.
-The chat receiving `/poteto-mode` coordinates the playbook. Use native subagents for compatible same-provider work and T3 delegates for explicit model choices or isolated checkouts, as model-routing specifies.
+Use configured models per role through [model-routing.md](references/model-routing.md). Missing roles inherit execution. Report an unavailable configured model instead of silently switching providers or models. `/setup-pstack` writes `~/.agents/pstack-models.json` (and `~/.claude/rules/pstack-models.md` in Claude Code). A role with no entry keeps its default. A value of `inherit-parent` or `auto` runs the role on the parent model. Each code playbook reads its own role (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
 
-**Match the model to the job.** Before each spawn, start from the role's line or default and pick the reasoning level the job needs. Existing host configuration sets each role's starting reasoning level when configured. Raise it one step, up to max, for the hardest or subtlest work. Lower it one step for judgment and two or more steps for routine work. Verification stays on the configured `swarm workers` model (inherited when unconfigured). Change only the effort level and keep the family the role names, so a diverse panel stays diverse. Use only effort options confirmed by the host catalog; see model-routing for T3 options. If the family has no confirmed choice at that level, retain the configured setting. A role on `auto` or `inherit-parent` stays on the parent model. If the host rejects an adjusted choice, retain the validated role choice or inherit execution and report the fallback. Use the standard service tier for every model call.
+The chat receiving `/poteto-mode` coordinates the playbook. Use native subagents for compatible same-provider work and T3 delegates for explicit model choices or isolated checkouts, as model-routing specifies. In Cursor, prefer `subagent_type: "poteto-agent"` for playbook steps when that type exists; otherwise use the host's general-purpose agent. Routed workflow skills (`interrogate`, `swarm`) set their own type. Respect it.
+
+**Defaults when no config is present.**
+
+- Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.
+- Trivial mechanical edits: `claude-opus-5-5-high-fast`.
+- Diverse review and design panels: one runner each on `claude-haiku-5-5-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`.
+
+This installation does not assume Fable. When Fable is unavailable, Haiku 5.5 fills the second Claude seat. Haiku runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+
+**Match the model to the job.** Before each spawn, start from the role's line or default and pick the reasoning level the job needs. Existing host configuration sets each role's starting reasoning level when configured. Raise it one step, up to max, for the hardest or subtlest work. Lower it one step for judgment and two or more steps for routine work. Verification stays on the configured `swarm workers` model (default `claude-opus-5-5-high-fast`). Change only the effort level and keep the family the role names, so a diverse panel stays diverse. Use only effort options confirmed by the host catalog; see model-routing for T3 options. Opus 5.5 always runs its `-fast` slug in Cursor. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the family has no confirmed choice at that level, retain the configured setting. A role on `auto` or `inherit-parent` stays on the parent model. If the host rejects an adjusted choice, retain the validated role choice or inherit execution and report the fallback. Use the standard service tier for every model call.
 
 You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a different model. Agreement is high-signal.
 
@@ -102,4 +111,4 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring or modifying a skill (`playbooks/authoring-a-skill.md`), Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase or multi-PR plan (`playbooks/multi-phase-plan.md`), Worktree and simulator cleanup (`playbooks/worktree-cleanup.md`), Opening a PR.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.

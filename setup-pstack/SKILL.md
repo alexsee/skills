@@ -13,7 +13,7 @@ Write `~/.agents/pstack-models.json` as the preference file for this installatio
 
 Enumerate the model slugs or catalog entries you can pass to a child agent in this session. In T3, call `orchestrator_capabilities`. In Cursor, use `Task` model slugs. In Claude Code, use the `Agent` tool's `model` and `effort` values. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs.
 
-This installation substitutes Haiku 5.5 for Fable when Fable is unavailable. Detected Claude seats are Opus 5.5 and Haiku 5.5 unless the user also has Fable.
+This installation substitutes Haiku 5.5 for Fable when Fable is unavailable. Detected Claude seats are Opus 5.6 (Opus 5.5 in Cursor) and Haiku 5.5 unless the user also has Fable.
 
 ### 2. Load current state
 
@@ -51,35 +51,35 @@ Every real slug written must be in the detected set and at `xhigh` or below. `in
 
 ### 5. Write the preference file
 
-Write `~/.agents/pstack-models.json` with a `budget` field, optional `defaults` version, and a `roles` object. Overwrite the whole file so re-runs stay idempotent. Each concrete entry has `providerInstanceId`, `model`, and optional `options` from `orchestrator_capabilities`. Prefer `claudeAgent` with `claude-opus-5-5` or `claude-haiku-5-5` and an `effort` option. Panel roles are arrays. `auto` / `inherit-parent` stay strings. Shape:
+Write `~/.agents/pstack-models.json` with a `budget` field, optional `defaults` version, and a `roles` object. Overwrite the whole file so re-runs stay idempotent. Each concrete entry has `providerInstanceId`, `model`, and optional `options` from `orchestrator_capabilities`. Prefer `claudeAgent` with `claude-opus-5-6` or `claude-haiku-5-5` and an `effort` option. Panel roles are arrays. `auto` / `inherit-parent` stay strings. Shape:
 
 ```json
 {
   "defaults": 3,
   "budget": "large",
   "roles": {
-    "feature, refactoring": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
-    "bug-fix": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
-    "perf-issue": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
-    "hillclimb": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
-    "judgment and prose": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "xhigh" } },
+    "feature, refactoring": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "xhigh" } },
+    "bug-fix": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "xhigh" } },
+    "perf-issue": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "xhigh" } },
+    "hillclimb": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "xhigh" } },
+    "judgment and prose": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "xhigh" } },
     "arena runners": [
       { "providerInstanceId": "claudeAgent", "model": "claude-haiku-5-5", "options": { "effort": "high" } },
-      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } }
+      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "high" } }
     ],
     "arena cross-judge pool": [
-      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } }
+      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "high" } }
     ],
-    "swarm workers": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } },
+    "swarm workers": { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "high" } },
     "interrogate reviewers": [
       { "providerInstanceId": "claudeAgent", "model": "claude-haiku-5-5", "options": { "effort": "high" } },
-      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-5", "options": { "effort": "high" } }
+      { "providerInstanceId": "claudeAgent", "model": "claude-opus-5-6", "options": { "effort": "high" } }
     ]
   }
 }
 ```
 
-In Claude Code, also write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role using Claude Code names such as `opus xhigh` and `haiku high`. Map catalog models with the Claude Code harness table: `claude-opus-5-5` → `opus <effort>`, `claude-haiku-5-5` → `haiku <effort>`, and non-Claude seats → `inherit-parent` unless the session can run them.
+In Claude Code, also write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role using Claude Code names such as `opus xhigh` and `haiku high`. Map catalog models with the Claude Code harness table: `claude-opus-5-6` → `opus <effort>`, `claude-haiku-5-5` → `haiku <effort>`, and non-Claude seats → `inherit-parent` unless the session can run them.
 
 ### 6. Confirm
 

@@ -15,6 +15,6 @@ Once done, conclude in this order. Scope every step to the entire branch: the me
 1. Run /code-simplifier.
 2. Run /code-review on the simplified code. Review after simplifying, never before, so the review sees the final code.
 3. Apply /verify-and-fix to each finding. Fix the confirmed ones and note the false positives.
-4. Run /code-review again on the fix diff only. Repeat steps 3 and 4 until it comes back clean.
+4. If step 3 changed code, run /code-review once more, on the fix diff only, and apply /verify-and-fix to its findings. Stop there: two review rounds is the maximum. Check any final fixes with focused tests, and report findings that remain open and fixes that were not re-reviewed.
 
 Do not commit unless the user has requested it. Complete the authorized implementation without stopping for routine design approvals.
